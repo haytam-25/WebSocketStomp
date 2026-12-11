@@ -1,0 +1,17 @@
+# PostgreSQL para el perfil "postgres".
+#   Arrancar:  docker compose up -d
+#   Parar:     docker compose down        (añade -v para borrar también los datos)
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: pedidos
+      POSTGRES_USER: dwes
+      POSTGRES_PASSWORD: dwes
+    ports:
+      - "5432:5432"
+    volumes:
+      - datos:/var/lib/postgresql/data
+
+volumes:
+  datos:

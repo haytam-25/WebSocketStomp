@@ -1,0 +1,352 @@
+{
+  "name": "UT6 · W4 · Avisos en vivo de una API REST",
+  "version": "1",
+  "items": [
+    {
+      "type": "http-request",
+      "name": "1 · Listar pedidos",
+      "request": {
+        "url": "{{baseUrl}}/api/v1/pedidos",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "multipartForm": [],
+          "formUrlEncoded": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": null,
+        "auth": {
+          "mode": "none"
+        },
+        "docs": "Abre antes el panel: http://localhost:8080"
+      },
+      "seq": 1
+    },
+    {
+      "type": "http-request",
+      "name": "2 · Crear pedido de Ana",
+      "request": {
+        "url": "{{baseUrl}}/api/v1/pedidos",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n  \"cliente\": \"Ana\",\n  \"total\": 25.5\n}",
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "multipartForm": [],
+          "formUrlEncoded": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": null,
+        "auth": {
+          "mode": "none"
+        },
+        "docs": "201. El panel muestra la fila al momento (aviso CREADO)."
+      },
+      "seq": 2
+    },
+    {
+      "type": "http-request",
+      "name": "3 · Crear pedido de Luis",
+      "request": {
+        "url": "{{baseUrl}}/api/v1/pedidos",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n  \"cliente\": \"Luis\",\n  \"total\": 99.9\n}",
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "multipartForm": [],
+          "formUrlEncoded": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": null,
+        "auth": {
+          "mode": "none"
+        },
+        "docs": null
+      },
+      "seq": 3
+    },
+    {
+      "type": "http-request",
+      "name": "4 · Crear pedido inválido",
+      "request": {
+        "url": "{{baseUrl}}/api/v1/pedidos",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n  \"cliente\": \"\",\n  \"total\": 0\n}",
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "multipartForm": [],
+          "formUrlEncoded": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": null,
+        "auth": {
+          "mode": "none"
+        },
+        "docs": "400. NO llega ningún aviso."
+      },
+      "seq": 4
+    },
+    {
+      "type": "http-request",
+      "name": "5 · Pedido 1 → PREPARANDO",
+      "request": {
+        "url": "{{baseUrl}}/api/v1/pedidos/1/estado?valor=PREPARANDO",
+        "method": "PATCH",
+        "headers": [],
+        "params": [
+          {
+            "name": "valor",
+            "value": "PREPARANDO",
+            "description": "",
+            "enabled": true,
+            "type": "query"
+          }
+        ],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "multipartForm": [],
+          "formUrlEncoded": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": null,
+        "auth": {
+          "mode": "none"
+        },
+        "docs": "200. El panel cambia el estado (aviso ESTADO)."
+      },
+      "seq": 5
+    },
+    {
+      "type": "http-request",
+      "name": "6 · Pedido 1 → ENVIADO",
+      "request": {
+        "url": "{{baseUrl}}/api/v1/pedidos/1/estado?valor=ENVIADO",
+        "method": "PATCH",
+        "headers": [],
+        "params": [
+          {
+            "name": "valor",
+            "value": "ENVIADO",
+            "description": "",
+            "enabled": true,
+            "type": "query"
+          }
+        ],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "multipartForm": [],
+          "formUrlEncoded": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": null,
+        "auth": {
+          "mode": "none"
+        },
+        "docs": null
+      },
+      "seq": 6
+    },
+    {
+      "type": "http-request",
+      "name": "7 · Pedido 1 → RECIBIDO (vuelta atrás)",
+      "request": {
+        "url": "{{baseUrl}}/api/v1/pedidos/1/estado?valor=RECIBIDO",
+        "method": "PATCH",
+        "headers": [],
+        "params": [
+          {
+            "name": "valor",
+            "value": "RECIBIDO",
+            "description": "",
+            "enabled": true,
+            "type": "query"
+          }
+        ],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "multipartForm": [],
+          "formUrlEncoded": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": null,
+        "auth": {
+          "mode": "none"
+        },
+        "docs": "409. La transacción falla y, gracias a AFTER_COMMIT, el panel NO recibe nada."
+      },
+      "seq": 7
+    },
+    {
+      "type": "http-request",
+      "name": "8 · Pedido inexistente",
+      "request": {
+        "url": "{{baseUrl}}/api/v1/pedidos/99/estado?valor=ENVIADO",
+        "method": "PATCH",
+        "headers": [],
+        "params": [
+          {
+            "name": "valor",
+            "value": "ENVIADO",
+            "description": "",
+            "enabled": true,
+            "type": "query"
+          }
+        ],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "multipartForm": [],
+          "formUrlEncoded": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": null,
+        "auth": {
+          "mode": "none"
+        },
+        "docs": "404. Sin aviso."
+      },
+      "seq": 8
+    }
+  ],
+  "activeEnvironmentUid": null,
+  "environments": [
+    {
+      "name": "local",
+      "variables": [
+        {
+          "name": "baseUrl",
+          "value": "http://localhost:8080",
+          "enabled": true,
+          "secret": false,
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "brunoConfig": {
+    "version": "1",
+    "name": "UT6 · W4 · Avisos en vivo de una API REST",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ]
+  }
+}
